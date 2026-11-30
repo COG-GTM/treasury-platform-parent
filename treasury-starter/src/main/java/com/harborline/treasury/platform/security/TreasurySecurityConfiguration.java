@@ -37,8 +37,9 @@ public class TreasurySecurityConfiguration extends WebSecurityConfigurerAdapter 
     @Override
     protected void configure(AuthenticationManagerBuilder auth) throws Exception {
         TreasuryPlatformProperties.Security security = properties.getSecurity();
-        PasswordEncoder encoder = treasuryPasswordEncoder();
+        PasswordEncoder encoder = new ConfiguredUserPasswordEncoder();
         auth.inMemoryAuthentication()
+                .passwordEncoder(encoder)
                 .withUser(security.getOperatorUser()).password(encoder.encode(security.getOperatorPassword()))
                 .roles(OPERATOR, VIEWER)
                 .and()
