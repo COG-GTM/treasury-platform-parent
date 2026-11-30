@@ -51,6 +51,12 @@ class TreasuryStarterIntegrationTest {
     }
 
     @Test
+    void wrongPasswordIsRejected() throws Exception {
+        mvc.perform(get("/api/ping").with(httpBasic("treasury-viewer", "operator-local")))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void viewerCannotChangeState() throws Exception {
         mvc.perform(post("/api/transfers").with(httpBasic("treasury-viewer", "viewer-local")))
                 .andExpect(status().isForbidden());
