@@ -26,8 +26,9 @@ Shared build and runtime platform for the treasury services fleet:
 
 ## Prerequisites
 
-- A JDK 11 or newer (built and tested with 11 and 21), with `java` on `PATH` or `JAVA_HOME` set. On
-  Ubuntu: `sudo apt-get install -y openjdk-11-jdk-headless`.
+- A JDK 11 or newer (built and tested with 11 and 21): either `JAVA_HOME` set to the JDK directory, or
+  `JAVA_HOME` unset with `java` and `javac` on `PATH` (an invalid `JAVA_HOME` makes `./mvnw` fail). On Ubuntu:
+  `sudo apt-get install -y openjdk-11-jdk-headless`.
 - Maven itself is not needed: `./mvnw` downloads Maven 3.9.9 on first run (needs network access).
 
 ## Build
