@@ -24,6 +24,12 @@ Shared build and runtime platform for the treasury services fleet:
 
 - Spring Boot 2.7.18, Java 11, Maven 3.9 (wrapper included)
 
+## Prerequisites
+
+- A JDK 11 or newer (built and tested with 11 and 21), with `java` on `PATH` or `JAVA_HOME` set. On
+  Ubuntu: `sudo apt-get install -y openjdk-11-jdk-headless`.
+- Maven itself is not needed: `./mvnw` downloads Maven 3.9.9 on first run (needs network access).
+
 ## Build
 
 ```bash
